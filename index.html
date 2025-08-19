@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AutoTrader UK - Car Marketplace</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+  }
+  header {
+    background-color: #0d6efd;
+    colour: white;
+    padding: 20px;
+    text-align: centre;
+  }
+  header h1 {
+    margin: 0;
+    color: white;
+  }
+  nav {
+    background-color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: centre;
+    justify-content: space-between;
+  }
+  nav input[type="text"] {
+    padding: 8px;
+    width: 300px;
+    margin-right: 10px;
+  }
+  nav button {
+    padding: 8px 16px;
+  }
+  .filter-section {
+    display: flex;
+    padding: 20px;
+    background-color: #fff;
+  }
+  .filter-section div {
+    margin-right: 20px;
+  }
+  main {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 20px;
+    justify-content: centre;
+  }
+  .car-card {
+    background: white;
+    width: 300px;
+    margin: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .car-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  .car-details {
+    padding: 15px;
+  }
+  .car-details h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2em;
+  }
+  .car-details p {
+    margin: 5px 0;
+  }
+  footer {
+    background-color: #222;
+    color: #fff;
+    padding: 20px;
+    text-align: centre;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AutoTrader UK</h1>
+</header>
+
+<nav>
+  <input type="text" id="searchInput" placeholder="Search for cars..." />
+  <button onclick="searchCars()">Search</button>
+</nav>
+
+<div class="filter-section">
+  <div>
+    <label for="make">Make:</label>
+    <select id="make">
+      <option value="">Any</option>
+      <option value="Ford">Ford</option>
+      <option value="Vauxhall">Vauxhall</option>
+      <option value="Volkswagen">Volkswagen</option>
+    </select>
+  </div>
+  <div>
+    <label for="model">Model:</label>
+    <select id="model">
+      <option value="">Any</option>
+      <option value="Focus">Focus</option>
+      <option value="Corsa">Corsa</option>
+      <option value="Golf">Golf</option>
+    </select>
+  </div>
+  <div>
+    <label for="price">Max Price:</label>
+    <select id="price">
+      <option value="">Any</option>
+      <option value="10000">&pound;10,000</option>
+      <option value="15000">&pound;15,000</option>
+      <option value="20000">&pound;20,000</option>
+    </select>
+  </div>
+  <div>
+    <button onclick="filterCars()">Filter</button>
+  </div>
+</div>
+
+<main id="carListings">
+  <!-- Car cards will be generated here by JavaScript -->
+</main>
+
+<footer>
+  &copy; 2024 AutoTrader UK. All rights reserved.
+</footer>
+
+<script>
+// Sample data of cars
+const cars = [
+  {
+    make: 'Ford',
+    model: 'Focus',
+    year: 2019,
+    price: 12500,
+    mileage: 30000,
+    location: 'London',
+    image: 'https://via.placeholder.com/300x180.png?text=Ford+Focus'
+  },
+  {
+    make: 'Vauxhall',
+    model: 'Corsa',
+    year: 2020,
+    price: 14000,
+    mileage: 20000,
+    location: 'Manchester',
+    image: 'https://via.placeholder.com/300x180.png?text=Vauxhall+Corsa'
+  },
+  {
+    make: 'Volkswagen',
+    model: 'Golf',
+    year: 2018,
+    price: 13500,
+    mileage: 25000,
+    location: 'Birmingham',
+    image: 'https://via.placeholder.com/300x180.png?text=VW+Golf'
+  },
+  {
+    make: 'Ford',
+    model: 'Focus',
+    year: 2017,
+    price: 9500,
+    mileage: 40000,
+    location: 'Bristol',
+    image: 'https://via.placeholder.com/300x180.png?text=Ford+Focus'
+  },
+];
+
+// Function to display cars
+function displayCars(carArray) {
+  const container = document.getElementById('carListings');
+  container.innerHTML = '';
+
+  if (carArray.length === 0) {
+    container.innerHTML = '<p>No cars found matching criteria.</p>';
+    return;
+  }
+
+  carArray.forEach(car => {
+    const card = document.createElement('div');
+    card.className = 'car-card';
+
+    card.innerHTML = `
+      <img src="${car.image}" alt="${car.make} ${car.model}" />
+      <div class="car-details">
+        <h3>${car.make} ${car.model} ${car.year}</h3>
+        <p>Price: &pound;${car.price.toLocaleString()}</p>
+        <p>Mileage: ${car.mileage.toLocaleString()} miles</p>
+        <p>Location: ${car.location}</p>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// Function to filter cars
+function filterCars() {
+  const makeFilter = document.getElementById('make').value;
+  const modelFilter = document.getElementById('model').value;
+  const priceFilter = document.getElementById('price').value;
+
+  let filteredCars = cars;
+
+  if (makeFilter) {
+    filteredCars = filteredCars.filter(car => car.make === makeFilter);
+  }
+  if (modelFilter) {
+    filteredCars = filteredCars.filter(car => car.model === modelFilter);
+  }
+  if (priceFilter) {
+    filteredCars = filteredCars.filter(car => car.price <= parseInt(priceFilter));
+  }
+
+  displayCars(filteredCars);
+}
+
+// Search by keyword in the search input
+function searchCars() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+
+  const filteredCars = cars.filter(car =>
+    ${car.make} ${car.model} ${car.year}.toLowerCase().includes(query)
+  );
+
+  displayCars(filteredCars);
+}
+
+// Initial display
+displayCars(cars);
+</script>
+
+</body>
+</html>
